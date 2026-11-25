@@ -2,7 +2,6 @@
 
 #include <Geode/Geode.hpp>
 
-#include "../Utils.h"
 #include "WheelThemeColorPicker.h"
 #include "WheelTheme.h"
 

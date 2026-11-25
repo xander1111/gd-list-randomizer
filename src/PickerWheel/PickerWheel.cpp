@@ -4,14 +4,14 @@
 #include "SliceSelectedPopup.h"
 #include "../Utils.h"
 
-#include <cvolton.level-id-api/include/EditorIDs.hpp>
+#include <cvolton.level-id-api/EditorIDs.hpp>
 
 #include "../WheelLayer.h"
 #include "../WheelTheme/WheelTheme.h"
 
-PickerWheel* PickerWheel::create(GJLevelList* list, float radius)
+PickerWheel* PickerWheel::create(GJLevelList* list, float radius, WheelTheme* theme)
 {
-    auto ret = new PickerWheel(list, radius);
+    auto ret = new PickerWheel(list, radius, theme);
     if (ret && ret->init()) {
         ret->autorelease();
     } else {
@@ -145,8 +145,8 @@ void PickerWheel::addOnWheelSpinEnd(const std::function<void()>& function)
     m_onWheelSpinEndFuncs.emplace_back(function);
 }
 
-PickerWheel::PickerWheel(GJLevelList* list, const float radius)
-    : m_list(list), m_radius(radius)
+PickerWheel::PickerWheel(GJLevelList* list, const float radius, WheelTheme* theme)
+    : m_list(list), m_radius(radius), m_theme(theme)
 {
     m_slices = std::vector<Slice>(list->totalLevels());
 
@@ -227,11 +227,11 @@ void PickerWheel::onSpinWheel(CCObject*)
     // to account for whatever rotation the wheel had before spinning
     const float rotateAngle = -m_wheelMenu->getRotation()
         + random::generate(slicePicked->endAngleDeg, slicePicked->startAngleDeg)
-        - 1800.f * std::ceil(WheelTheme::currentTheme->spinDuration / 2.f);
+        - 1800.f * std::ceil(m_theme->spinDuration / 2.f);
 
     log::debug("Picked random slice: level name: {}, slice angle range: ({}, {}), random rotation angle: {}", levelPicked->m_levelName, slicePicked->startAngleDeg, slicePicked->endAngleDeg, rotateAngle);
 
-    CCRotateBy* rotate = CCRotateBy::create(WheelTheme::currentTheme->spinDuration, rotateAngle);
+    CCRotateBy* rotate = CCRotateBy::create(m_theme->spinDuration, rotateAngle);
     EaseWheelSpin* rotateEase = EaseWheelSpin::create(rotate);
 
     const auto onSpinEnd = CallFuncExt::create([slicePicked, this]
@@ -342,7 +342,7 @@ void PickerWheel::addEndSeparator()
             m_endSeparator = CCDrawNode::create();
             m_endSeparator->setID("end-separator"_spr);
 
-            m_endSeparator->drawSegment({0, 0}, {m_radius, 0}, lineThickness, WheelTheme::currentTheme->sliceColor2);
+            m_endSeparator->drawSegment({0, 0}, {m_radius, 0}, lineThickness, m_theme->sliceColor2);
             m_wheelMenu->addChild(m_endSeparator);
         }
     }
@@ -354,7 +354,7 @@ void PickerWheel::generateSpinButton()
         ButtonSprite::create(
             "Spin",
             "bigFont.fnt",
-            Utils::buttonTextures[WheelTheme::currentTheme->buttonColor].c_str(),
+            Utils::buttonTextures[m_theme->buttonColor].c_str(),
             0.5f
         ),
         std::bind_front(&PickerWheel::onSpinWheel, this)
@@ -377,11 +377,11 @@ CCNode* PickerWheel::generatePickerWheelCircle(const ccColor4F* color, const cha
     circle->setZOrder(-1);
     sliceNode->addChild(circle);
 
-    CCLabelBMFont* label = CCLabelBMFont::create(WheelTheme::currentTheme->showLevelNamesOnWheel ? levelName : "?", "bigFont.fnt");
+    Label* label = Label::create(m_theme->showLevelNamesOnWheel ? levelName : "?", "bigFont.fnt");
     label->setID("slice-label"_spr);
-    label->setColor(to3B(ccc4BFromccc4F(WheelTheme::currentTheme->textColor)));
+    label->setColor(to3B(ccc4BFromccc4F(m_theme->textColor)));
 
-    label->limitLabelWidth(m_radius * 0.7f, MaxFontScale, 0.1f);
+    label->setLimitLabelWidth(m_radius * 0.7f, MaxFontScale, 0.1f);
     label->setRotation(0.f);
     label->setPosition({m_radius * 0.95f, 0});
     label->setAnchorPoint({1.f, 0.45f});
@@ -420,7 +420,7 @@ CCMenu* PickerWheel::generateWheelSliceNodes()
         // When we have no levels, draw a placeholder wheel
         log::debug("No slices, generating placeholder wheel");
 
-        wheelSlices->addChild(generatePickerWheelCircle(&WheelTheme::currentTheme->sliceColor1, "No levels"));
+        wheelSlices->addChild(generatePickerWheelCircle(&m_theme->sliceColor1, "No levels"));
 
         return wheelSlices;
     }
@@ -428,7 +428,7 @@ CCMenu* PickerWheel::generateWheelSliceNodes()
         // When we only have one level in the list, we can just draw a circle
         log::debug("1 slice, generating circle wheel");
 
-        ccColor4F* renderColor = &WheelTheme::currentTheme->sliceColor1;
+        ccColor4F* renderColor = &m_theme->sliceColor1;
 
         wheelSlices->addChild(generatePickerWheelCircle(renderColor, m_firstEnabledSlice->level->m_levelName.c_str()));
 
@@ -472,22 +472,22 @@ CCMenu* PickerWheel::generateWheelSliceNodes()
         }
         points.emplace_back(0.f, 0.f);
 
-        unsigned int sliceColorIndex = processedSlicesCount % WheelTheme::currentTheme->sliceColorCount;
+        unsigned int sliceColorIndex = processedSlicesCount % m_theme->sliceColorCount;
 
         ccColor4F* color;
 
         switch (sliceColorIndex) {
         case 0:
-            color = &WheelTheme::currentTheme->sliceColor1;
+            color = &m_theme->sliceColor1;
             break;
         case 1:
-            color = &WheelTheme::currentTheme->sliceColor2;
+            color = &m_theme->sliceColor2;
             break;
         case 2:
-            color = &WheelTheme::currentTheme->sliceColor3;
+            color = &m_theme->sliceColor3;
             break;
         default:  // case 3
-            color = &WheelTheme::currentTheme->sliceColor4;
+            color = &m_theme->sliceColor4;
             break;
         }
 
@@ -510,12 +510,12 @@ CCMenu* PickerWheel::generateWheelSliceNodes()
 
         // ~1 degree is where it's nearly impossible to even tell that there's text. Larger angles might still be unreadable, but you'd be able to tell the text is missing
         if (angleDeg > 1.f) {
-            CCLabelBMFont* label = CCLabelBMFont::create(
-                WheelTheme::currentTheme->showLevelNamesOnWheel ? slice.level->m_levelName.c_str() : "?",
+            Label* label = Label::create(
+                m_theme->showLevelNamesOnWheel ? slice.level->m_levelName.c_str() : "?",
                 "bigFont.fnt"
             );
             label->setID("slice-label"_spr);
-            label->setColor(to3B(ccc4BFromccc4F(WheelTheme::currentTheme->textColor)));
+            label->setColor(to3B(ccc4BFromccc4F(m_theme->textColor)));
 
             // Find maximum possible scale to fit the text into the slice
             // Calculation explanations/visualizations here: https://www.desmos.com/calculator/qkrhzaq1fo
@@ -533,7 +533,7 @@ CCMenu* PickerWheel::generateWheelSliceNodes()
 
             // Further limit the width of the text so it doesn't run into the 'spin' button
             maxWidth = std::min(maxWidth, m_radius * 0.7f);
-            label->limitLabelWidth(maxWidth, MaxFontScale, 0.01f);
+            label->setLimitLabelWidth(maxWidth, MaxFontScale, 0.01f);
 
             label->setRotation(angleDeg / -2.f);
             label->setPosition({m_radius * 0.95f * cos(angleRad / 2.f), m_radius * 0.95f * sin(angleRad / 2.f)});
@@ -605,7 +605,7 @@ void PickerWheel::generateTicker()
         {0.f, -4.f}
     };
 
-    ccColor4F* color = m_enabledSliceCount > 0 ? m_slices[m_currentlyPointedAtSlice].color : &WheelTheme::currentTheme->sliceColor1;
+    ccColor4F* color = m_enabledSliceCount > 0 ? m_slices[m_currentlyPointedAtSlice].color : &m_theme->sliceColor1;
 
     m_ticker->drawPolygon(
         tickerPoints,

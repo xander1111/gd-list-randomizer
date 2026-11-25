@@ -39,8 +39,8 @@ bool TogglerWithLabel::init()
     );
     addChild(m_toggler);
 
-    m_label = CCLabelBMFont::create(m_labelText.c_str(), "bigFont.fnt");
-    m_label->limitLabelWidth(100.f - m_toggler->getContentWidth() - 10.f, m_labelScale, 0.15f);
+    m_label = Label::create(m_labelText, "bigFont.fnt");
+    m_label->setLimitLabelWidth(100.f - m_toggler->getContentWidth() - 10.f, m_labelScale, 0.15f);
     addChild(m_label);
 
     updateLayout();

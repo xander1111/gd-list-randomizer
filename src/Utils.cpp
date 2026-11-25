@@ -1,6 +1,6 @@
 #include "Utils.h"
 
-#include <cvolton.level-id-api/include/EditorIDs.hpp>
+#include <cvolton.level-id-api/EditorIDs.hpp>
 
 void Utils::playSound(std::string soundPath)
 {
@@ -12,7 +12,7 @@ void Utils::playSound(std::string soundPath)
 
 void Utils::playResourceSound(const std::string& soundFileName)
 {
-    playSound(string::pathToString(Mod::get()->getResourcesDir() / soundFileName));
+    playSound((Mod::get()->getResourcesDir() / soundFileName).string());
 }
 
 std::string Utils::getDifficultyIconFrame(int difficulty)

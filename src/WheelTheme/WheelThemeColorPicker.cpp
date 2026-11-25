@@ -43,12 +43,12 @@ bool WheelThemeColorPicker::init(const std::string& labelRow1, const std::string
     });
     addChild(m_colorPickerButton);
 
-    m_labelRow1 = CCLabelBMFont::create(labelRow1.c_str(), "bigFont.fnt");
-    m_labelRow1->limitLabelWidth(m_colorChannelSprite->getContentWidth(), 0.5f, 0.2f);
+    m_labelRow1 = Label::create(labelRow1, "bigFont.fnt");
+    m_labelRow1->setLimitLabelWidth(m_colorChannelSprite->getContentWidth(), 0.5f, 0.2f);
     addChild(m_labelRow1);
 
-    m_labelRow2 = CCLabelBMFont::create(labelRow2.c_str(), "bigFont.fnt");
-    m_labelRow2->limitLabelWidth(m_colorChannelSprite->getContentWidth(), 0.5f, 0.2f);
+    m_labelRow2 = Label::create(labelRow2, "bigFont.fnt");
+    m_labelRow2->setLimitLabelWidth(m_colorChannelSprite->getContentWidth(), 0.5f, 0.2f);
     addChild(m_labelRow2);
 
     updateLayout();

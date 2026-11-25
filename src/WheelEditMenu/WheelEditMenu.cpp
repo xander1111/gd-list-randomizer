@@ -4,7 +4,7 @@
 #include "../Utils.h"
 #include "../WheelFilterMenu/WheelFilterLayer.h"
 #include "../WheelTheme/WheelTheme.h"
-#include "alphalaneous.alphas-ui-pack/include/nodes/scroll/Scroll.hpp"
+#include "alphalaneous.alphas-ui-pack/nodes/scroll/Scroll.hpp"
 
 WheelEditMenu* WheelEditMenu::create(std::vector<PickerWheel::Slice>* slices, const float width, const float height)
 {
@@ -80,7 +80,8 @@ bool WheelEditMenu::init()
     // Search box
     TextInput* searchBox = TextInput::create(m_width - m_padding, "Search by name, creator, id");
     searchBox->setID("search-box"_spr);
-    searchBox->setCommonFilter(CommonFilter::Name);
+    searchBox->setFilter("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 ");
+    // searchBox->setCommonFilter(CommonFilter::Name);
     searchBox->setMaxCharCount(20);
 
     searchBox->setCallback(std::bind_front(&WheelEditMenu::updateSearch, this));

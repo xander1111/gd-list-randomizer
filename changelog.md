@@ -1,3 +1,7 @@
+# 1.2.0-beta.1
+- Updated for GD v2.2091 / Geode v6.0.0
+- Fixed crash when returning to a previously opened wheel layer when multiple wheel layers existed at once
+
 # 1.1.0
 - Added boxes around some filters and theme menu buttons to create better visual grouping
 - Prevent negative spin durations from being entered

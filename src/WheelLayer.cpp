@@ -4,11 +4,11 @@
 #include "Utils.h"
 #include "WheelTheme/WheelThemeEditLayer.h"
 
-WheelLayer::WheelLayer(GJLevelList* list) : m_list(list) {}
+WheelLayer::WheelLayer(GJLevelList* list, const WheelTheme& theme) : m_list(list), m_theme(theme) {}
 
-WheelLayer* WheelLayer::create(GJLevelList* list)
+WheelLayer* WheelLayer::create(GJLevelList* list, const WheelTheme& theme)
 {
-    auto ret = new WheelLayer(list);
+    auto ret = new WheelLayer(list,  theme);
     if (ret && ret->init()) {
         ret->autorelease();
     } else {
@@ -18,9 +18,9 @@ WheelLayer* WheelLayer::create(GJLevelList* list)
     return ret;
 }
 
-CCScene* WheelLayer::scene(GJLevelList* list)
+CCScene* WheelLayer::scene(GJLevelList* list, const WheelTheme& theme)
 {
-    WheelLayer* layer = create(list);
+    WheelLayer* layer = create(list, theme);
     CCScene* scene = CCScene::create();
     scene->addChild(layer);
     return scene;
@@ -31,13 +31,6 @@ bool WheelLayer::init()
     if (!CCLayer::init()) return false;
 
     setKeypadEnabled(true);
-
-
-    const std::string listId = Utils::getListId(m_list);
-
-    // A little awkward to create a new object from an existing one here, but shouldn't really be an issue since a
-    // single WheelTheme object isn't too large
-    WheelTheme::currentTheme = new WheelTheme(Mod::get()->getSavedValue<WheelTheme>(listId + "-theme", *WheelTheme::getDefaultWheelTheme()));
 
     const CCSize winSize = CCDirector::sharedDirector()->getWinSize();
 
@@ -61,8 +54,8 @@ bool WheelLayer::init()
     addChild(m_leftCornerDeco);
     addChild(m_rightCornerDeco);
 
-    m_leftCornerDeco->setVisible(WheelTheme::currentTheme->showCornerDecorations);
-    m_rightCornerDeco->setVisible(WheelTheme::currentTheme->showCornerDecorations);
+    m_leftCornerDeco->setVisible(m_theme.showCornerDecorations);
+    m_rightCornerDeco->setVisible(m_theme.showCornerDecorations);
 
 
     // Top of screen back button and edit button menu
@@ -145,7 +138,7 @@ bool WheelLayer::init()
     m_wheelAndEditMenu->setContentSize({winSize.height * 0.8f * 2.f + 10.f, winSize.height * 0.8f});
 
     // Picker wheel
-    m_pickerWheel = PickerWheel::create(m_list, winSize.height * 0.4f);
+    m_pickerWheel = PickerWheel::create(m_list, winSize.height * 0.4f, &m_theme);
     m_pickerWheel->setID("picker-wheel"_spr);
     m_pickerWheel->setPosition({m_wheelAndEditMenu->getContentWidth() / 2.f, m_wheelAndEditMenu->getContentHeight() / 2.f});
 
@@ -207,17 +200,17 @@ bool WheelLayer::init()
     titleMenu->addChild(difficultyIcon);
 
     // List name
-    CCLabelBMFont* listNameLabel = CCLabelBMFont::create(m_list->m_listName.c_str(), "bigFont.fnt");
+    Label* listNameLabel = Label::create(m_list->m_listName, "bigFont.fnt");
     listNameLabel->setID("title-label"_spr);
 
-    listNameLabel->limitLabelWidth(240.f, 0.8f, 0.1f);
+    listNameLabel->setLimitLabelWidth(240.f, 0.8f, 0.1f);
 
     titleMenu->addChild(listNameLabel);
 
     // List creator
-    CCLabelBMFont* listCreatorLabel = CCLabelBMFont::create(m_list->m_creatorName.c_str(), "goldFont.fnt");
+    Label* listCreatorLabel = Label::create(m_list->m_creatorName, "goldFont.fnt");
 
-    listCreatorLabel->limitLabelWidth(90.f, 0.8f, 0.1f);
+    listCreatorLabel->setLimitLabelWidth(90.f, 0.8f, 0.1f);
 
     CCMenuItemSpriteExtra* listCreatorButton = CCMenuItemExt::createSpriteExtra(
         listCreatorLabel,
@@ -241,7 +234,6 @@ bool WheelLayer::init()
 
 void WheelLayer::keyBackClicked()
 {
-    CC_SAFE_DELETE(WheelTheme::currentTheme);
     CCDirector::sharedDirector()->popSceneWithTransition(0.5f, kPopTransitionFade);
 }
 
@@ -252,10 +244,15 @@ void WheelLayer::updateTheme()
     const CCSize winSize = CCDirector::sharedDirector()->getWinSize();
     generateBackground(winSize);
 
-    m_leftCornerDeco->setVisible(WheelTheme::currentTheme->showCornerDecorations);
-    m_rightCornerDeco->setVisible(WheelTheme::currentTheme->showCornerDecorations);
+    m_leftCornerDeco->setVisible(m_theme.showCornerDecorations);
+    m_rightCornerDeco->setVisible(m_theme.showCornerDecorations);
 
     m_pickerWheel->redrawWheel(true);
+}
+
+WheelTheme* WheelLayer::getTheme()
+{
+    return &m_theme;
 }
 
 void WheelLayer::onBack(CCObject*)
@@ -306,7 +303,7 @@ void WheelLayer::onEdit(CCObject*)
 
 void WheelLayer::onThemeEdit(CCObject*)
 {
-    WheelThemeEditLayer::create(WheelTheme::currentTheme)->show();
+    WheelThemeEditLayer::create(&m_theme)->show();
 }
 
 void WheelLayer::generateBackground(const CCSize& winSize)
@@ -322,7 +319,7 @@ void WheelLayer::generateBackground(const CCSize& winSize)
     m_background->setAnchorPoint({0, 0});
     m_background->setPosition({-5,-5});
 
-    m_background->setColor(to3B(ccc4BFromccc4F(WheelTheme::currentTheme->backgroundColor)) /*{.r = 0, .g = 102, .b = 255}*/);
+    m_background->setColor(to3B(ccc4BFromccc4F(m_theme.backgroundColor)));
 
     m_background->setZOrder(-2);
     addChild(m_background);

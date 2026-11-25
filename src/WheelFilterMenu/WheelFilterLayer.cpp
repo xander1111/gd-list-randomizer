@@ -353,7 +353,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(clockIcon);
 
     DimmingButton* tinyToggler = DimmingButton::create(
-    CCLabelBMFont::create("Tiny", "bigFont.fnt"),
+    Label::create("Tiny", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[Tiny] = button->isToggled(); }
     );
     tinyToggler->setID("tiny-toggler"_spr);
@@ -361,7 +361,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(tinyToggler);
 
     DimmingButton* shortToggler = DimmingButton::create(
-    CCLabelBMFont::create("Short", "bigFont.fnt"),
+    Label::create("Short", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[Short] = button->isToggled(); }
     );
     shortToggler->setID("short-toggler"_spr);
@@ -369,7 +369,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(shortToggler);
 
     DimmingButton* mediumToggler = DimmingButton::create(
-    CCLabelBMFont::create("Medium", "bigFont.fnt"),
+    Label::create("Medium", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[Medium] = button->isToggled(); }
     );
     mediumToggler->setID("medium-toggler"_spr);
@@ -377,7 +377,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(mediumToggler);
 
     DimmingButton* longToggler = DimmingButton::create(
-    CCLabelBMFont::create("Long", "bigFont.fnt"),
+    Label::create("Long", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[Long] = button->isToggled(); }
     );
     longToggler->setID("long-toggler"_spr);
@@ -385,7 +385,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(longToggler);
 
     DimmingButton* xlToggler = DimmingButton::create(
-    CCLabelBMFont::create("XL", "bigFont.fnt"),
+    Label::create("XL", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[XL] = button->isToggled(); }
     );
     xlToggler->setID("xl-toggler"_spr);
@@ -393,7 +393,7 @@ bool WheelFilterLayer::init()
     lengthMenu->addChild(xlToggler);
 
     DimmingButton* platToggler = DimmingButton::create(
-    CCLabelBMFont::create("Plat", "bigFont.fnt"),
+    Label::create("Plat", "bigFont.fnt"),
         [this] (const DimmingButton* button) { m_filters[Plat] = button->isToggled(); }
     );
     platToggler->setID("plat-toggler"_spr);

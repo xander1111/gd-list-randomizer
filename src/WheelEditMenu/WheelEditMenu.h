@@ -1,6 +1,6 @@
 #pragma once
 
-#include <alphalaneous.alphas-ui-pack/include/nodes/scroll/AdvancedScrollLayer.hpp>
+#include <alphalaneous.alphas-ui-pack/nodes/scroll/AdvancedScrollLayer.hpp>
 #include <Geode/Geode.hpp>
 
 #include "WheelEditEntry.h"

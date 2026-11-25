@@ -21,7 +21,7 @@ public:
 
     void toggle(bool enabled, bool redrawWheel = true);
 
-    [[nodiscard]] bool getSearchVisible() const { return m_searchVisible; };
+    [[nodiscard]] bool getSearchVisible() const { return m_searchVisible; }
 
     static constexpr float Height = 20.f;
 

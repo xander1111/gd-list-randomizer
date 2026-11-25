@@ -71,9 +71,9 @@ bool WheelEditEntry::init()
 
 
     // Level name
-    CCLabelBMFont* levelNameLabel = CCLabelBMFont::create(m_slice->level->m_levelName.c_str(), "bigFont.fnt");
+    Label* levelNameLabel = Label::create(m_slice->level->m_levelName, "bigFont.fnt");
     levelNameLabel->setID("level-name-label"_spr);
-    levelNameLabel->limitLabelWidth(0.75f * m_width, 0.5f, 0.1f);
+    levelNameLabel->setLimitLabelWidth(0.75f * m_width, 0.5f, 0.1f);
 
     leftMenu->addChild(levelNameLabel);
 
@@ -91,6 +91,7 @@ bool WheelEditEntry::init()
     m_weightField = TextInput::create(45.f, "Weight");
     m_weightField->setID("weight-field"_spr);
     m_weightField->setString(std::to_string(m_slice->settings.weight));
+    m_weightField->setNumericMode(true);
     m_weightField->setCommonFilter(CommonFilter::Uint);
     m_weightField->setMaxCharCount(6);  // int limits are higher, but the text starts to get hard to see
     m_weightField->setScale(0.75f * Height / m_weightField->getContentHeight());

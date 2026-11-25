@@ -19,7 +19,7 @@ bool DimmingButton::init(CCNode* sprite, const bool on)
 
     m_button = CCMenuItemExt::createSpriteExtra(
         sprite,
-        [this] (CCMenuItemSprite* button)
+        [this] (CCMenuItemSprite*)
         {
             toggleWithCallback(!m_toggled);
         }

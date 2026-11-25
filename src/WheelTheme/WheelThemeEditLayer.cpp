@@ -103,7 +103,7 @@ bool WheelThemeEditLayer::init()
         ->setAutoGrowAxis(0.f)
     );
 
-    CCLabelBMFont* buttonColorMenuLabel = CCLabelBMFont::create(
+    Label* buttonColorMenuLabel = Label::create(
         "Button Color",
         "bigFont.fnt"
     );
@@ -506,6 +506,7 @@ bool WheelThemeEditLayer::init()
     spinDurationText << std::fixed << std::setprecision(2) << m_wheelTheme->spinDuration;
     spinDurationField->setString(spinDurationText.str());
 
+    spinDurationField->setNumericMode(true);
     spinDurationField->setFilter("1234567890.");
     spinDurationField->setMaxCharCount(8);
     spinDurationField->setScale(0.75f);
@@ -522,7 +523,7 @@ bool WheelThemeEditLayer::init()
     });
     spinSettingsMenu->addChild(spinDurationField);
 
-    CCLabelBMFont* spinDurationLabel = CCLabelBMFont::create("Spin Duration", "bigFont.fnt");
+    Label* spinDurationLabel = Label::create("Spin Duration", "bigFont.fnt");
     spinDurationLabel->setID("spin-duration-label"_spr);
     spinDurationLabel->setScale(0.6f);
 

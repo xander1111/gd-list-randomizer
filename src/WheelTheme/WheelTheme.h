@@ -50,48 +50,15 @@ public:
           showCornerDecorations(showCornerDecorations),
           showLevelNamesOnWheel(showLevelNamesOnWheel) {}
 
-    static WheelTheme* getDefaultWheelTheme()
-    {
-        if (defaultTheme == nullptr)
-            defaultTheme = generateDefaultTheme();
-        return defaultTheme;
-    }
-
-    inline static WheelTheme* currentTheme = nullptr;
+    static WheelTheme* getDefaultWheelTheme();
 
 private:
     inline static WheelTheme* defaultTheme = nullptr;
 
-    static WheelTheme* generateDefaultTheme()
-    {
-        return new WheelTheme(
-            2,
-            { .r = 161.f / 255.f, .g = 88.f / 255.f, .b = 44.f / 255.f, .a = 1.f },
-            { .r = 194.f / 255.f, .g = 114.f / 255.f, .b = 62.f / 255.f, .a = 1.f },
-            { .r = 0, .g = 0, .b = 0, .a = 1.f },
-            { .r = 0, .g = 0, .b = 0, .a = 1.f },
-
-            { .r = 1.f, .g = 1.f, .b = 1.f, .a = 1.f },
-
-            { .r = 0, .g = 102.f / 255.f, .b = 1.f, .a = 1.f },
-            0,
-
-
-            // .tickSound = ,
-            // .selectSound = ,
-
-
-            7.f,
-
-
-            true,
-            true
-        );
-    }
+    static WheelTheme* generateDefaultTheme();
 };
 
 // Wheel theme saving
-
 template<>
 struct matjson::Serialize<ccColor4F>
 {

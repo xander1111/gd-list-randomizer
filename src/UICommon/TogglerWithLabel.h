@@ -29,7 +29,7 @@ private:
     std::string m_labelText;
 
     CCMenuItemToggler* m_toggler = nullptr;
-    CCLabelBMFont* m_label = nullptr;
+    Label* m_label = nullptr;
 
     explicit TogglerWithLabel(Function<void(TogglerWithLabel*)> callback, float togglerScale,
         std::string labelText, float labelScale);

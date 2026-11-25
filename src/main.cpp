@@ -1,5 +1,7 @@
 #include <Geode/Geode.hpp>
 
+#include "Utils.h"
+
 using namespace geode::prelude;
 
 #include <Geode/modify/LevelListLayer.hpp>
@@ -17,7 +19,10 @@ class $modify(RandomizerLevelListLayer, LevelListLayer) {
 			ButtonSprite::create("Random", 0.3f),
 			[this](CCMenuItemSpriteExtra*)
 			{
-			    CCScene* scene = WheelLayer::scene(m_levelList);
+                const std::string listId = Utils::getListId(m_levelList);
+
+                const auto theme = Mod::get()->getSavedValue<WheelTheme>(listId + "-theme", *WheelTheme::getDefaultWheelTheme());
+			    CCScene* scene = WheelLayer::scene(m_levelList, theme);
                 CCTransitionFade* transitionFade = CCTransitionFade::create(0.5, scene);
                 CCDirector::sharedDirector()->pushScene(transitionFade);
 			}

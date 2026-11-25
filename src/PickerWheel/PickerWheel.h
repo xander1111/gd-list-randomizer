@@ -2,6 +2,8 @@
 
 #include <Geode/Geode.hpp>
 
+#include "../WheelTheme/WheelTheme.h"
+
 using namespace geode::prelude;
 
 class PickerWheel : public CCMenu
@@ -29,7 +31,7 @@ public:
         mutable float endAngleDeg;
     };
 
-    static PickerWheel* create(GJLevelList* list, float radius);
+    static PickerWheel* create(GJLevelList* list, float radius, WheelTheme* theme);
 
     bool init() override;
 
@@ -91,6 +93,8 @@ private:
     // Reference needed for removing and replacing when drawing the wheel
     CCMenuItemSpriteExtra* m_spinButton = nullptr;
 
+    WheelTheme* m_theme;
+
     // Number of segments to use for drawing circles
     static constexpr unsigned int CircleSegmentCount = 65;
 
@@ -103,7 +107,7 @@ private:
     // Number of degrees to rotate per second when idly spinning
     static constexpr float IdleRotateRate = 6.0f;
 
-    explicit PickerWheel(GJLevelList* list, float radius);
+    explicit PickerWheel(GJLevelList* list, float radius, WheelTheme* theme);
 
     void onSpinWheel(CCObject*);
 

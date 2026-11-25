@@ -15,8 +15,8 @@ public:
 private:
     ColorChannelSprite* m_colorChannelSprite = nullptr;
     CCMenuItemSpriteExtra* m_colorPickerButton = nullptr;
-    CCLabelBMFont* m_labelRow1 = nullptr;
-    CCLabelBMFont* m_labelRow2 = nullptr;
+    Label* m_labelRow1 = nullptr;
+    Label* m_labelRow2 = nullptr;
 
     ccColor4F* m_colorToEdit;
     Function<void(const ccColor4B&)> m_callback;

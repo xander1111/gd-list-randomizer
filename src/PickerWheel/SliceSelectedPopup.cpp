@@ -21,8 +21,8 @@ bool SliceSelectedPopup::init()
 
     setTitle(m_slice->level->m_levelName);
 
-    CCLabelBMFont* creatorLabel = CCLabelBMFont::create(
-        ("By " + std::string(m_slice->level->m_creatorName)).c_str(),
+    Label* creatorLabel = Label::create(
+        "By " + std::string(m_slice->level->m_creatorName),
         "bigFont.fnt"
     );
     creatorLabel->setScale(0.4f);
