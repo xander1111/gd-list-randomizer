@@ -1,3 +1,6 @@
+# 1.2.0-beta.2
+- Fix iOS not building
+
 # 1.2.0-beta.1
 - Updated for GD v2.2091 / Geode v6.0.0
 - Fixed crash when returning to a previously opened wheel layer when multiple wheel layers existed at once

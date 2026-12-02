@@ -148,7 +148,7 @@ void PickerWheel::addOnWheelSpinEnd(const std::function<void()>& function)
 PickerWheel::PickerWheel(GJLevelList* list, const float radius, WheelTheme* theme)
     : m_list(list), m_radius(radius), m_theme(theme)
 {
-    m_slices = std::vector<Slice>(list->totalLevels());
+    m_slices = std::vector<Slice>(list->m_levels.size());
 
     CCDictionaryExt<int, GJGameLevel*> levels = list->m_levelsDict->asExt<int, GJGameLevel*>();
 
