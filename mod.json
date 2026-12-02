@@ -13,7 +13,7 @@
     "description": "Adds a wheel that can be spun to pick a random level from any ingame list",
     "dependencies": {
         "geode.node-ids": {
-            "version": ">=1.24.0-beta.1",
+            "version": ">=1.24.1",
             "required": true
         },
         "alphalaneous.alphas-ui-pack": {
