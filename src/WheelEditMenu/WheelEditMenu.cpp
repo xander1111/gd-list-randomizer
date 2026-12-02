@@ -205,4 +205,6 @@ void WheelEditMenu::updateSearch(std::string const& input)
         });
     else
         m_levelListLayer->setInnerContentSize({0.f, 0.f});
+
+    m_levelListLayer->forceCull();
 }
